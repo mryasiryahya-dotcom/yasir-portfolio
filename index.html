@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yasir Yahya | Computer Science &amp; AI Portfolio</title>
+    <meta name="description"
+        content="Portfolio of Yasir Yahya, a Computer Science graduate from Jazan University specializing in Artificial Intelligence. Explore my skills, projects and contact details.">
+    <meta name="author" content="Yasir Yahya">
+    <meta name="theme-color" content="#222222">
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="image/favicon-32.png">
+    <link rel="apple-touch-icon" href="image/apple-touch-icon.png">
+
+    <!-- Social sharing (Open Graph / Twitter) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Yasir Yahya">
+    <meta property="og:title" content="Yasir Yahya | Computer Science &amp; AI Portfolio">
+    <meta property="og:description"
+        content="Computer Science graduate from Jazan University specializing in Artificial Intelligence. Skills, projects and contact details.">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="ar_SA">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Yasir Yahya | Computer Science &amp; AI Portfolio">
+    <meta name="twitter:description"
+        content="Computer Science graduate from Jazan University specializing in Artificial Intelligence. Skills, projects and contact details.">
+    <!-- After publishing, uncomment these 3 lines and replace the address with the real site URL
+         (social sites need a full https:// address for the image):
+    <meta property="og:url" content="https://USERNAME.github.io/REPOSITORY/">
+    <meta property="og:image" content="https://USERNAME.github.io/REPOSITORY/image/og-image.jpg">
+    <link rel="canonical" href="https://USERNAME.github.io/REPOSITORY/">
+    -->
+
+    <!-- Apply the saved language direction before the page paints (avoids a left/right flash) -->
+    <script>
+        try {
+            if (localStorage.getItem("lang") === "ar") {
+                document.documentElement.lang = "ar";
+                document.documentElement.dir = "rtl";
+            }
+        } catch (e) { }
+    </script>
+
+    <!-- Font Awesome (icons) -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- Arabic font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#home" class="brand" aria-label="Back to top" data-i18n-aria="nav.brandLabel">
+            <img src="image/avatar.webp" alt="Yasir Yahya" width="120" height="120" data-i18n-alt="alt.logo">
+
+            <div class="logo-text">
+                <strong class="logo-name">YASIR YAHYA MJ</strong>
+                <span data-i18n="brand.subtitle">COMPUTER SCIENCE</span>
+            </div>
+        </a>
+
+        <ul id="nav-menu">
+            <li><a href="#home" class="active" data-i18n="nav.home">Home</a></li>
+            <li><a href="#about" data-i18n="nav.about">About me</a></li>
+            <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+            <li><a href="#services" data-i18n="nav.services">Services</a></li>
+            <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <!-- Language switch -->
+            <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="nav.langLabel" dir="ltr">
+                <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+                <button type="button" data-lang="ar" aria-pressed="false" lang="ar">AR</button>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+                aria-controls="nav-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- Home Section -->
+        <section id="home" class="hero">
+
+            <div class="hero-content">
+                <span class="subtitle" data-i18n="hero.subtitle">COMPUTER SCIENCE GRADUATE</span>
+
+                <h1>YASIR YAHYA MJ</h1>
+
+                <h2 data-i18n="hero.title">Computer Science &amp; Artificial Intelligence</h2>
+
+                <p data-i18n="hero.text">
+                    Hello! I'm Yasir, a Computer Science graduate
+                    interested in Artificial Intelligence,
+                    Web Development and Technology.
+                </p>
+
+                <a href="#about" class="hero-btn" data-i18n="hero.button">About Me</a>
+            </div>
+
+            <!-- Background photo: shows only the portrait part of the graduation poster (see .hero-image in style.css) -->
+            <div class="hero-image">
+                <img src="image/hero-portrait.webp" alt="Portrait of Yasir Yahya" data-i18n-alt="alt.photo" width="1672"
+                    height="941" fetchpriority="high" decoding="async">
+            </div>
+
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="about">
+
+            <div class="about-title">
+                <span data-i18n="about.label">GET TO KNOW ME</span>
+                <h2 data-i18n="about.heading">About Me</h2>
+            </div>
+
+            <div class="about-content">
+
+                <!-- Personal Introduction -->
+                <div class="about-text">
+                    <h3 data-i18n="about.greeting">Hello, I'm Yasir Yahya</h3>
+
+                    <p data-i18n="about.p1">
+                        I'm a Computer Science graduate from
+                        Jazan University, specializing in
+                        Artificial Intelligence.
+                    </p>
+
+                    <p data-i18n="about.p2">
+                        I'm passionate about technology,
+                        programming, Artificial Intelligence,
+                        and Web Development.
+                    </p>
+                </div>
+
+                <!-- Information Cards -->
+                <div class="about-details">
+
+                    <div class="detail">
+                        <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                        <span data-i18n="about.universityLabel">University</span>
+                        <h3 data-i18n="about.university">Jazan University</h3>
+                    </div>
+
+                    <div class="detail">
+                        <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                        <span data-i18n="about.degreeLabel">Degree</span>
+                        <h3 data-i18n="about.degree">Bachelor of Computer Science</h3>
+                    </div>
+
+                    <div class="detail">
+                        <i class="fa-solid fa-brain" aria-hidden="true"></i>
+                        <span data-i18n="about.specLabel">Specialization</span>
+                        <h3 data-i18n="about.spec">Artificial Intelligence</h3>
+                    </div>
+
+                    <div class="detail">
+                        <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+                        <span data-i18n="about.gradLabel">Graduation</span>
+                        <h3>2026</h3>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills">
+
+            <div class="skills-title">
+                <span data-i18n="skills.label">WHAT I WORK WITH</span>
+                <h2 data-i18n="skills.heading">My Skills</h2>
+                <p data-i18n="skills.intro">Technologies and tools I use in my studies and projects.</p>
+            </div>
+
+            <div class="skills-container">
+
+                <div class="skill-card skill-card--lang">
+                    <div class="skill-head">
+                        <div class="skill-icon"><i class="fa-solid fa-terminal" aria-hidden="true"></i></div>
+                        <h3 data-i18n="skills.langTitle">Programming Languages</h3>
+                    </div>
+                    <ul class="skill-list">
+                        <li>Python</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card skill-card--web">
+                    <div class="skill-head">
+                        <div class="skill-icon"><i class="fa-solid fa-globe" aria-hidden="true"></i></div>
+                        <h3 data-i18n="skills.webTitle">Web Development</h3>
+                    </div>
+                    <ul class="skill-list">
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                        <li>Bootstrap</li>
+                        <li>Tailwind CSS</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card skill-card--ai">
+                    <div class="skill-head">
+                        <div class="skill-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div>
+                        <h3 data-i18n="skills.aiTitle">Data Science &amp; Artificial Intelligence</h3>
+                    </div>
+                    <ul class="skill-list">
+                        <li data-i18n="skills.ml">Machine Learning</li>
+                        <li>Pandas</li>
+                        <li>NumPy</li>
+                        <li>Matplotlib</li>
+                        <li>Seaborn</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card skill-card--tools">
+                    <div class="skill-head">
+                        <div class="skill-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div>
+                        <h3 data-i18n="skills.toolsTitle">Tools &amp; Technologies</h3>
+                    </div>
+                    <ul class="skill-list">
+                        <li>Git &amp; GitHub</li>
+                        <li>Visual Studio Code</li>
+                        <li>Google Colab</li>
+                        <li>Firebase</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services">
+
+            <div class="services-title">
+                <span data-i18n="services.label">WHAT I CAN OFFER</span>
+                <h2 data-i18n="services.heading">My Services</h2>
+                <p data-i18n="services.intro">Explore my areas of interest and work.</p>
+            </div>
+
+            <div class="services-container">
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+                    <h3 data-i18n="services.webTitle">Web Development</h3>
+                    <p data-i18n="services.webText">
+                        Creating responsive and user-friendly
+                        websites using modern web technologies.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></div>
+                    <h3 data-i18n="services.aiTitle">Artificial Intelligence</h3>
+                    <p data-i18n="services.aiText">
+                        Exploring AI concepts and developing
+                        intelligent solutions through technology.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></div>
+                    <h3 data-i18n="services.progTitle">Programming</h3>
+                    <p data-i18n="services.progText">
+                        Writing code, solving problems,
+                        and building practical programming projects.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="projects">
+
+            <div class="projects-title">
+                <span data-i18n="projects.label">MY WORK</span>
+                <h2 data-i18n="projects.heading">My Projects</h2>
+                <p data-i18n="projects.intro">A selection of projects I have worked on.</p>
+            </div>
+
+            <div class="projects-container">
+
+                <!-- Project 1 -->
+                <article class="project-card">
+                    <div class="project-cover project-cover--logo">
+                        <img src="image/projects/labsmart-ai.webp" alt="LAB SMART AI logo"
+                            data-i18n-alt="projects.p1LogoAlt" width="500" height="500" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-body">
+                        <span class="project-type" data-i18n="projects.p1Type">Graduation Project</span>
+                        <h3>LAB SMART AI</h3>
+                        <p class="project-lead" data-i18n="projects.p1Subtitle">Smart AI-Based University Lab
+                            Maintenance
+                            Reporting System.</p>
+                        <p class="project-summary" data-i18n="projects.p1Text">A smart system that makes it easy to
+                            report
+                            faults in university labs and keeps maintenance requests organized.</p>
+                        <ul class="project-tags" aria-label="Technologies" data-i18n-aria="projects.techLabel">
+                            <li>Flutter</li>
+                            <li>Dart</li>
+                            <li>Firebase</li>
+                            <li>Python</li>
+                        </ul>
+                        <div class="project-actions">
+                            <button type="button" class="project-btn" data-dialog="project-1-details"
+                                aria-haspopup="dialog">
+                                <span data-i18n="projects.viewDetails">View Details</span>
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="project-card">
+                    <div class="project-cover project-cover--shot">
+                        <img src="image/projects/sales-dashboard-1.webp" alt="Sales Performance Dashboard in Power BI"
+                            data-i18n-alt="projects.p2Alt" width="1347" height="754" loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-body">
+                        <span class="project-type" data-i18n="projects.p2Type">Data Analytics &amp; Business
+                            Intelligence</span>
+                        <h3 data-i18n="projects.p2Title">Sales Performance Dashboard</h3>
+                        <p class="project-summary" data-i18n="projects.p2Text">An interactive Power BI dashboard
+                            designed to
+                            analyze sales performance across multiple dimensions from 2020 to 2022.</p>
+                        <ul class="project-tags" aria-label="Technologies" data-i18n-aria="projects.techLabel">
+                            <li>Microsoft Power BI</li>
+                            <li>Power Query</li>
+                            <li>DAX</li>
+                            <li data-i18n="projects.dataViz">Data Visualization</li>
+                            <li data-i18n="projects.dataAnalysis">Data Analysis</li>
+                        </ul>
+                        <div class="project-actions">
+                            <button type="button" class="project-btn" data-dialog="project-2-details"
+                                aria-haspopup="dialog">
+                                <span data-i18n="projects.viewDetails">View Details</span>
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Project details windows (opened by "View Details") -->
+            <dialog class="project-dialog" id="project-1-details" aria-labelledby="project-1-title">
+                <div class="dialog-inner">
+                    <header class="dialog-header">
+                        <div class="dialog-icon"><i class="fa-solid fa-flask" aria-hidden="true"></i></div>
+                        <div class="dialog-heading">
+                            <span class="dialog-type" data-i18n="projects.p1Type">Graduation Project</span>
+                            <h2 id="project-1-title">LAB SMART AI</h2>
+                        </div>
+                        <button type="button" class="dialog-close" aria-label="Close" data-i18n-aria="projects.close">
+                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                        </button>
+                    </header>
+
+                    <div class="dialog-body">
+                        <div class="dialog-logo">
+                            <img src="image/projects/labsmart-ai.webp" alt="LAB SMART AI logo"
+                                data-i18n-alt="projects.p1LogoAlt" width="500" height="500" loading="lazy"
+                                decoding="async">
+                        </div>
+
+                        <h3 data-i18n="projects.overview">Overview</h3>
+                        <p class="dialog-lead" data-i18n="projects.p1Subtitle">Smart AI-Based University Lab Maintenance
+                            Reporting System.</p>
+                        <p data-i18n="projects.p1Text">A smart system that makes it easy to report faults in university
+                            labs
+                            and keeps maintenance requests organized.</p>
+
+                        <h3 data-i18n="projects.goals">Main Goals</h3>
+                        <ul class="dialog-list">
+                            <li data-i18n="projects.p1Goal1">Make it easy to report faults in university labs.</li>
+                            <li data-i18n="projects.p1Goal2">Organize maintenance requests.</li>
+                        </ul>
+
+                        <h3 data-i18n="projects.techLabel">Technologies</h3>
+                        <ul class="project-tags">
+                            <li>Flutter</li>
+                            <li>Dart</li>
+                            <li>Firebase</li>
+                            <li>Python</li>
+                        </ul>
+                    </div>
+                </div>
+            </dialog>
+
+            <dialog class="project-dialog project-dialog--wide" id="project-2-details"
+                aria-labelledby="project-2-title">
+                <div class="dialog-inner">
+                    <header class="dialog-header">
+                        <div class="dialog-icon"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></div>
+                        <div class="dialog-heading">
+                            <span class="dialog-type" data-i18n="projects.p2Type">Data Analytics &amp; Business
+                                Intelligence</span>
+                            <h2 id="project-2-title" data-i18n="projects.p2Title">Sales Performance Dashboard</h2>
+                        </div>
+                        <button type="button" class="dialog-close" aria-label="Close" data-i18n-aria="projects.close">
+                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                        </button>
+                    </header>
+
+                    <div class="dialog-body">
+                        <h3 data-i18n="projects.projectOverview">Project Overview</h3>
+                        <p data-i18n="projects.p2Overview">An interactive Power BI dashboard designed to analyze sales
+                            performance across multiple dimensions from 2020 to 2022. The dashboard provides insights
+                            into
+                            sales, profit, average sales, and profit margin. It allows users to explore sales
+                            performance by
+                            country, region, product category, customer income category, and time period.</p>
+
+                        <h3 data-i18n="projects.objectives">Project Objectives</h3>
+                        <ul class="dialog-list">
+                            <li data-i18n="projects.p2Goal1">Analyze sales performance from 2020 to 2022 across multiple
+                                dimensions.</li>
+                            <li data-i18n="projects.p2Goal2">Track the key indicators: sales, profit, average sales, and
+                                profit margin.</li>
+                            <li data-i18n="projects.p2Goal3">Let users explore sales by country, region, product
+                                category,
+                                customer income category, and time period.</li>
+                        </ul>
+
+                        <h3 data-i18n="projects.features">Dashboard Features</h3>
+                        <ul class="dialog-list dialog-list--cols">
+                            <li data-i18n="projects.f1">Total Sales</li>
+                            <li data-i18n="projects.f2">Total Profit</li>
+                            <li data-i18n="projects.f3">Average Sales</li>
+                            <li data-i18n="projects.f4">Profit Margin</li>
+                            <li data-i18n="projects.f5">Sales by Country</li>
+                            <li data-i18n="projects.f6">Sales by Region</li>
+                            <li data-i18n="projects.f7">Sales by Product Category</li>
+                            <li data-i18n="projects.f8">Customers by Income Category</li>
+                            <li data-i18n="projects.f9">Returned Quantity by Product</li>
+                            <li data-i18n="projects.f10">Monthly Sales Trend</li>
+                            <li data-i18n="projects.f11">Interactive Filters by Country, Category, and Year</li>
+                        </ul>
+
+                        <h3 data-i18n="projects.tools">Tools &amp; Technologies</h3>
+                        <ul class="project-tags">
+                            <li>Microsoft Power BI</li>
+                            <li>Power Query</li>
+                            <li>DAX</li>
+                            <li data-i18n="projects.dataViz">Data Visualization</li>
+                            <li data-i18n="projects.dataAnalysis">Data Analysis</li>
+                        </ul>
+
+                        <h3 data-i18n="projects.gallery">Project Screenshots</h3>
+                        <!-- Same dashboard in three filter states. Click an image to enlarge it. -->
+                        <div class="gallery">
+                            <div class="gallery-stage">
+                                <figure class="gallery-slide">
+                                    <button type="button" class="gallery-zoom" aria-label="Enlarge image"
+                                        data-i18n-aria="projects.enlarge">
+                                        <img src="image/projects/sales-dashboard-1.webp"
+                                            alt="Sales Performance Dashboard in Power BI" data-i18n-alt="projects.p2Alt"
+                                            width="1347" height="754" loading="lazy" decoding="async">
+                                        <span class="gallery-zoom-hint" aria-hidden="true"><i
+                                                class="fa-solid fa-magnifying-glass-plus"></i></span>
+                                    </button>
+                                    <figcaption data-i18n="projects.p2Shot1">Year filter: 2020–2021</figcaption>
+                                </figure>
+                                <figure class="gallery-slide" hidden>
+                                    <button type="button" class="gallery-zoom" aria-label="Enlarge image"
+                                        data-i18n-aria="projects.enlarge">
+                                        <img src="image/projects/sales-dashboard-2.webp"
+                                            alt="Sales Performance Dashboard in Power BI" data-i18n-alt="projects.p2Alt"
+                                            width="1347" height="754" loading="lazy" decoding="async">
+                                        <span class="gallery-zoom-hint" aria-hidden="true"><i
+                                                class="fa-solid fa-magnifying-glass-plus"></i></span>
+                                    </button>
+                                    <figcaption data-i18n="projects.p2Shot2">Country filter: Australia</figcaption>
+                                </figure>
+                                <figure class="gallery-slide" hidden>
+                                    <button type="button" class="gallery-zoom" aria-label="Enlarge image"
+                                        data-i18n-aria="projects.enlarge">
+                                        <img src="image/projects/sales-dashboard-3.webp"
+                                            alt="Sales Performance Dashboard in Power BI" data-i18n-alt="projects.p2Alt"
+                                            width="1343" height="752" loading="lazy" decoding="async">
+                                        <span class="gallery-zoom-hint" aria-hidden="true"><i
+                                                class="fa-solid fa-magnifying-glass-plus"></i></span>
+                                    </button>
+                                    <figcaption data-i18n="projects.p2Shot3">Country filter: France</figcaption>
+                                </figure>
+
+                                <button type="button" class="gallery-nav gallery-prev" aria-label="Previous image"
+                                    data-i18n-aria="projects.prev">
+                                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" class="gallery-nav gallery-next" aria-label="Next image"
+                                    data-i18n-aria="projects.next">
+                                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
+                            <div class="gallery-bar">
+                                <div class="gallery-thumbs">
+                                    <button type="button" class="gallery-thumb" aria-label="Year filter: 2020–2021"
+                                        data-i18n-aria="projects.p2Shot1">
+                                        <img src="image/projects/sales-dashboard-1.webp" alt="" width="1347"
+                                            height="754" loading="lazy" decoding="async">
+                                    </button>
+                                    <button type="button" class="gallery-thumb" aria-label="Country filter: Australia"
+                                        data-i18n-aria="projects.p2Shot2">
+                                        <img src="image/projects/sales-dashboard-2.webp" alt="" width="1347"
+                                            height="754" loading="lazy" decoding="async">
+                                    </button>
+                                    <button type="button" class="gallery-thumb" aria-label="Country filter: France"
+                                        data-i18n-aria="projects.p2Shot3">
+                                        <img src="image/projects/sales-dashboard-3.webp" alt="" width="1343"
+                                            height="752" loading="lazy" decoding="async">
+                                    </button>
+                                </div>
+                                <span class="gallery-count" aria-live="polite">1 / 3</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </dialog>
+
+            <!-- Full-size image viewer (opened from a project gallery) -->
+            <dialog class="image-viewer" id="image-viewer" aria-label="Image viewer" data-i18n-aria="projects.viewer">
+                <button type="button" class="dialog-close viewer-close" aria-label="Close"
+                    data-i18n-aria="projects.close">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+                <figure class="viewer-figure">
+                    <img class="viewer-img" alt="">
+                    <figcaption class="viewer-caption">
+                        <span class="viewer-text"></span>
+                        <span class="viewer-count"></span>
+                        <a class="viewer-open" target="_blank" rel="noopener">
+                            <span data-i18n="projects.openFull">Open original</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                    </figcaption>
+                </figure>
+                <button type="button" class="gallery-nav viewer-prev" aria-label="Previous image"
+                    data-i18n-aria="projects.prev">
+                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="gallery-nav viewer-next" aria-label="Next image"
+                    data-i18n-aria="projects.next">
+                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+            </dialog>
+
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+
+            <div class="contact-title">
+                <span data-i18n="contact.label">GET IN TOUCH</span>
+                <h2 data-i18n="contact.heading">Contact Me</h2>
+                <p data-i18n="contact.intro">Feel free to get in touch with me.</p>
+            </div>
+
+            <div class="contact-container">
+
+                <div class="contact-info">
+
+                    <h3 data-i18n="contact.connect">Let's Connect</h3>
+
+                    <p data-i18n="contact.text">
+                        I'm always open to communication
+                        and new opportunities.
+                    </p>
+
+                    <div class="contact-item">
+                        <span class="contact-label">
+                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                            <span data-i18n="contact.locationLabel">Location</span>
+                        </span>
+                        <p data-i18n="contact.location">Jazan, Saudi Arabia</p>
+                    </div>
+
+                </div>
+
+                <div class="contact-social">
+
+                    <a href="https://www.linkedin.com/in/yasir-yahya-50b78844a/" target="_blank"
+                        rel="noopener noreferrer">
+                        <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                        <span>LinkedIn</span>
+                    </a>
+
+                    <!-- GitHub: hidden until the real profile URL is added (an empty "#" link is a dead link).
+                     To show it, put the URL below and remove the comment marks around the link.
+                <a href="https://github.com/USERNAME" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                    <span>GitHub</span>
+                </a>
+                -->
+
+                    <a href="mailto:mryasiryahya@gmail.com">
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                        <span data-i18n="contact.email">Email</span>
+                    </a>
+
+                </div>
+
+                <!-- Contact form: sent to Telegram through the Cloudflare Worker (/contact) -->
+                <form class="contact-form" id="contact-form" novalidate>
+
+                    <h3 data-i18n="contact.formTitle">Send a Message</h3>
+
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="cf-name" data-i18n="contact.formName">Name</label>
+                            <input type="text" id="cf-name" name="name" autocomplete="name" dir="auto" maxlength="100"
+                                required aria-describedby="cf-name-error">
+                            <p class="field-error" id="cf-name-error" hidden></p>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="cf-email" data-i18n="contact.formEmail">Email</label>
+                            <input type="email" id="cf-email" name="email" autocomplete="email" dir="ltr"
+                                maxlength="254" required aria-describedby="cf-email-error">
+                            <p class="field-error" id="cf-email-error" hidden></p>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="cf-subject">
+                            <span data-i18n="contact.formSubject">Subject</span>
+                            <span class="field-optional" data-i18n="contact.formOptional">(optional)</span>
+                        </label>
+                        <input type="text" id="cf-subject" name="subject" dir="auto" maxlength="150">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="cf-message" data-i18n="contact.formMessage">Message</label>
+                        <textarea id="cf-message" name="message" rows="6" dir="auto" maxlength="3000" required
+                            aria-describedby="cf-message-error"></textarea>
+                        <p class="field-error" id="cf-message-error" hidden></p>
+                    </div>
+
+                    <!-- Spam trap: hidden from people, only bots fill it in -->
+                    <div class="form-trap" aria-hidden="true">
+                        <label for="cf-website">Website</label>
+                        <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="hero-btn form-submit">
+                            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                            <span data-i18n="contact.formSend">Send Message</span>
+                        </button>
+                        <p class="form-status" role="status" aria-live="polite"></p>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
