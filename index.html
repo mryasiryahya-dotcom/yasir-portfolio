@@ -573,6 +573,474 @@
 
         </section>
 
+        <!-- Resume Section -->
+        <section id="resume" class="resume">
+
+            <div class="resume-title">
+                <span data-i18n="resume.label">CURRICULUM VITAE</span>
+                <h2 data-i18n="resume.heading">My Resume</h2>
+                <p data-i18n="resume.intro">View or download my CV as a PDF file.</p>
+            </div>
+
+            <!-- To connect the CV: put the PDF in the cv/ folder, then fill in
+                 data-cv-src (e.g. "cv/Yasir-Yahya-CV.pdf") and data-cv-updated (YYYY-MM-DD).
+                 While data-cv-src is empty, both buttons stay disabled. -->
+            <article class="resume-card" id="resume-card" data-cv-src="" data-cv-updated="">
+                <div class="resume-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+                <div class="resume-info">
+                    <h3 data-i18n="resume.cardTitle">Curriculum Vitae (CV)</h3>
+                    <p data-i18n="resume.cardText">An overview of my education and skills in one document. View it
+                        here or download the original PDF file.</p>
+                    <dl class="resume-meta" hidden>
+                        <div>
+                            <dt data-i18n="resume.fileName">File</dt>
+                            <dd class="resume-file" dir="ltr"></dd>
+                        </div>
+                        <div class="resume-updated-row">
+                            <dt data-i18n="resume.updated">Last updated</dt>
+                            <dd><time class="resume-updated"></time></dd>
+                        </div>
+                    </dl>
+                    <p class="resume-pending">
+                        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                        <span data-i18n="resume.pending">The CV file will be available here soon.</span>
+                    </p>
+                    <div class="resume-actions">
+                        <button type="button" class="project-btn resume-view" disabled>
+                            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                            <span data-i18n="resume.view">View CV</span>
+                        </button>
+                        <a class="project-btn resume-download" aria-disabled="true">
+                            <i class="fa-solid fa-download" aria-hidden="true"></i>
+                            <span data-i18n="resume.download">Download CV</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PDF window for the CV (desktop); phones open the PDF in their own viewer -->
+            <dialog class="project-dialog project-dialog--wide pdf-dialog" id="cv-viewer"
+                aria-labelledby="cv-viewer-title">
+                <div class="dialog-inner">
+                    <header class="dialog-header">
+                        <div class="dialog-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+                        <div class="dialog-heading">
+                            <span class="dialog-type">PDF</span>
+                            <h2 id="cv-viewer-title" data-i18n="resume.cardTitle">Curriculum Vitae (CV)</h2>
+                        </div>
+                        <button type="button" class="dialog-close" aria-label="Close" data-i18n-aria="projects.close">
+                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                        </button>
+                    </header>
+                    <div class="pdf-body">
+                        <iframe class="pdf-frame" title="Curriculum Vitae (PDF)" data-i18n-title="resume.frameTitle"></iframe>
+                    </div>
+                    <div class="pdf-actions">
+                        <a class="project-btn pdf-open" target="_blank" rel="noopener">
+                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            <span data-i18n="resume.openTab">Open in a new tab</span>
+                        </a>
+                        <a class="project-btn pdf-download">
+                            <i class="fa-solid fa-download" aria-hidden="true"></i>
+                            <span data-i18n="resume.download">Download CV</span>
+                        </a>
+                    </div>
+                </div>
+            </dialog>
+
+        </section>
+
+        <!-- Certifications & Courses Section -->
+        <section id="certifications" class="certs">
+
+            <div class="certs-title">
+                <span data-i18n="certs.label">LEARNING &amp; GROWTH</span>
+                <h2 data-i18n="certs.heading">Certifications &amp; Courses</h2>
+                <p data-i18n="certs.intro">Courses and training certificates I have completed in technology,
+                    programming and data analysis.</p>
+            </div>
+
+            <!-- Category filter (cards are ordered by category, newest first) -->
+            <div class="certs-filters" role="group" aria-label="Filter certificates by category"
+                data-i18n-aria="certs.filterLabel">
+                <button type="button" class="certs-filter is-active" data-filter="all" aria-pressed="true">
+                    <span data-i18n="certs.all">All</span><span class="certs-count">11</span>
+                </button>
+                <button type="button" class="certs-filter" data-filter="data" aria-pressed="false">
+                    <span data-i18n="certs.catData">Programming &amp; Data</span><span class="certs-count">5</span>
+                </button>
+                <button type="button" class="certs-filter" data-filter="ai" aria-pressed="false">
+                    <span data-i18n="certs.catAi">Artificial Intelligence</span><span class="certs-count">1</span>
+                </button>
+                <button type="button" class="certs-filter" data-filter="security" aria-pressed="false">
+                    <span data-i18n="certs.catSecurity">Cybersecurity</span><span class="certs-count">1</span>
+                </button>
+                <button type="button" class="certs-filter" data-filter="linux" aria-pressed="false">
+                    <span data-i18n="certs.catLinux">Linux &amp; Command Line</span><span class="certs-count">4</span>
+                </button>
+            </div>
+
+            <!-- Each card: thumbnail (opens the viewer), details, view + download of the original file.
+                 data-full = image shown in the viewer, .cert-download href = the original certificate file. -->
+            <div class="certs-grid">
+
+                <!-- Programming & Data -->
+                <article class="cert-card" data-category="data">
+                    <button type="button" class="cert-thumb" data-cert-view>
+                        <img src="certificates/thumbs/numpy-data-analysis-processing.webp" alt="" width="640" height="452"
+                            loading="lazy" decoding="async"
+                            data-full="certificates/previews/numpy-data-analysis-processing.webp">
+                        <span class="gallery-zoom-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                    </button>
+                    <div class="cert-body">
+                        <span class="project-type" data-i18n="certs.catData">Programming &amp; Data</span>
+                        <h3 class="cert-name" data-i18n="certs.nNumpy">Data Analysis and Processing: the NumPy Library</h3>
+                        <div class="cert-issuer">
+                            <img src="certificates/logos/tuwaiq-academy-satr.webp" alt="" width="590" height="96" loading="lazy">
+                            <span data-i18n="certs.issuerSatr">Tuwaiq Academy – Satr</span>
+                        </div>
+                        <ul class="cert-meta">
+                            <li><i class="fa-solid fa-signal" aria-hidden="true"></i><span data-i18n="certs.beginner">Beginner</span></li>
+                            <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span data-i18n="certs.h3">3 hours</span></li>
+                            <li class="cert-wide"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span><span data-i18n="certs.issued">Issued</span> <time datetime="2026-11-24">24 Nov 2026</time></span></li>
+                            <li class="cert-wide"><i class="fa-solid fa-award" aria-hidden="true"></i><span data-i18n="certs.typeCompletion">Certificate of Completion</span></li>
+                        </ul>
+                        <div class="cert-actions">
+                            <button type="button" class="project-btn" data-cert-view>
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i><span data-i18n="certs.view">View Certificate</span>
+                            </button>
+                            <a class="project-btn cert-download" href="certificates/programming-data/2026-11-24-numpy-data-analysis-processing.pdf"
+                                download="Yasir-Yahya-NumPy-Certificate.pdf">
+                                <i class="fa-solid fa-download" aria-hidden="true"></i><span data-i18n="certs.download">Download Certificate</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="cert-card" data-category="data">
+                    <button type="button" class="cert-thumb" data-cert-view>
+                        <img src="certificates/thumbs/python-101.webp" alt="" width="640" height="450"
+                            loading="lazy" decoding="async"
+                            data-full="certificates/programming-data/2026-11-22-python-101.png">
+                        <span class="gallery-zoom-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                    </button>
+                    <div class="cert-body">
+                        <span class="project-type" data-i18n="certs.catData">Programming &amp; Data</span>
+                        <h3 class="cert-name">Python 101</h3>
+                        <div class="cert-issuer">
+                            <img src="certificates/logos/tuwaiq-academy-satr.webp" alt="" width="590" height="96" loading="lazy">
+                            <span data-i18n="certs.issuerSatr">Tuwaiq Academy – Satr</span>
+                        </div>
+                        <ul class="cert-meta">
+                            <li><i class="fa-solid fa-signal" aria-hidden="true"></i><span data-i18n="certs.beginner">Beginner</span></li>
+                            <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span data-i18n="certs.h4">4 hours</span></li>
+                            <li class="cert-wide"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span><span data-i18n="certs.issued">Issued</span> <time datetime="2026-11-22">22 Nov 2026</time></span></li>
+                            <li class="cert-wide"><i class="fa-solid fa-award" aria-hidden="true"></i><span data-i18n="certs.typeCompletion">Certificate of Completion</span></li>
+                        </ul>
+                        <div class="cert-actions">
+                            <button type="button" class="project-btn" data-cert-view>
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i><span data-i18n="certs.view">View Certificate</span>
+                            </button>
+                            <a class="project-btn cert-download" href="certificates/programming-data/2026-11-22-python-101.pdf"
+                                download="Yasir-Yahya-Python-101-Certificate.pdf">
+                                <i class="fa-solid fa-download" aria-hidden="true"></i><span data-i18n="certs.download">Download Certificate</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="cert-card" data-category="data">
+                    <button type="button" class="cert-thumb" data-cert-view>
+                        <img src="certificates/thumbs/sql-102.webp" alt="" width="640" height="452"
+                            loading="lazy" decoding="async"
+                            data-full="certificates/previews/sql-102.webp">
+                        <span class="gallery-zoom-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                    </button>
+                    <div class="cert-body">
+                        <span class="project-type" data-i18n="certs.catData">Programming &amp; Data</span>
+                        <h3 class="cert-name">SQL 102</h3>
+                        <div class="cert-issuer">
+                            <img src="certificates/logos/tuwaiq-academy-satr.webp" alt="" width="590" height="96" loading="lazy">
+                            <span data-i18n="certs.issuerSatr">Tuwaiq Academy – Satr</span>
+                        </div>
+                        <ul class="cert-meta">
+                            <li><i class="fa-solid fa-signal" aria-hidden="true"></i><span data-i18n="certs.intermediate">Intermediate</span></li>
+                            <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span data-i18n="certs.h1">1 hour</span></li>
+                            <li class="cert-wide"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span><span data-i18n="certs.issued">Issued</span> <time datetime="2026-11-21">21 Nov 2026</time></span></li>
+                            <li class="cert-wide"><i class="fa-solid fa-award" aria-hidden="true"></i><span data-i18n="certs.typeCompletion">Certificate of Completion</span></li>
+                        </ul>
+                        <div class="cert-actions">
+                            <button type="button" class="project-btn" data-cert-view>
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i><span data-i18n="certs.view">View Certificate</span>
+                            </button>
+                            <a class="project-btn cert-download" href="certificates/programming-data/2026-11-21-sql-102.pdf"
+                                download="Yasir-Yahya-SQL-102-Certificate.pdf">
+                                <i class="fa-solid fa-download" aria-hidden="true"></i><span data-i18n="certs.download">Download Certificate</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="cert-card" data-category="data">
+                    <button type="button" class="cert-thumb" data-cert-view>
+                        <img src="certificates/thumbs/sql-101.webp" alt="" width="640" height="454"
+                            loading="lazy" decoding="async"
+                            data-full="certificates/programming-data/2026-11-20-sql-101.png">
+                        <span class="gallery-zoom-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                    </button>
+                    <div class="cert-body">
+                        <span class="project-type" data-i18n="certs.catData">Programming &amp; Data</span>
+                        <h3 class="cert-name">SQL 101</h3>
+                        <div class="cert-issuer">
+                            <img src="certificates/logos/tuwaiq-academy-satr.webp" alt="" width="590" height="96" loading="lazy">
+                            <span data-i18n="certs.issuerSatr">Tuwaiq Academy – Satr</span>
+                        </div>
+                        <ul class="cert-meta">
+                            <li><i class="fa-solid fa-signal" aria-hidden="true"></i><span data-i18n="certs.beginner">Beginner</span></li>
+                            <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span data-i18n="certs.h2">2 hours</span></li>
+                            <li class="cert-wide"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span><span data-i18n="certs.issued">Issued</span> <time datetime="2026-11-20">20 Nov 2026</time></span></li>
+                            <li class="cert-wide"><i class="fa-solid fa-award" aria-hidden="true"></i><span data-i18n="certs.typeCompletion">Certificate of Completion</span></li>
+                        </ul>
+                        <div class="cert-actions">
+                            <button type="button" class="project-btn" data-cert-view>
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i><span data-i18n="certs.view">View Certificate</span>
+                            </button>
+                            <a class="project-btn cert-download" href="certificates/programming-data/2026-11-20-sql-101.pdf"
+                                download="Yasir-Yahya-SQL-101-Certificate.pdf">
+                                <i class="fa-solid fa-download" aria-hidden="true"></i><span data-i18n="certs.download">Download Certificate</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="cert-card" data-category="data">
+                    <button type="button" class="cert-thumb" data-cert-view>
+                        <img src="certificates/thumbs/introduction-to-data-analysis.webp" alt="" width="640" height="460"
+                            loading="lazy" decoding="async"
+                            data-full="certificates/programming-data/2026-11-19-introduction-to-data-analysis.png">
+                        <span class="gallery-zoom-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                    </button>
+                    <div class="cert-body">
+                        <span class="project-type" data-i18n="certs.catData">Programming &amp; Data</span>
+                        <h3 class="cert-name" data-i18n="certs.nDataAnalysis">Introduction to Data Analysis</h3>
+                        <div class="cert-issuer">
+                            <img src="certificates/logos/tuwaiq-academy-satr.webp" alt="" width="590" height="96" loading="lazy">
+                            <span data-i18n="certs.issuerSatr">Tuwaiq Academy – Satr</span>
+                        </div>
+                        <ul class="cert-meta">
+                            <li><i class="fa-solid fa-signal" aria-hidden="true"></i><span data-i18n="certs.beginner">Beginner</span></li>
+                            <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span data-i18n="certs.h1">1 hour</span></li>
+                            <li class="cert-wide"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span><span data-i18n="certs.issued">Issued</span> <time datetime="2026-11-19">19 Nov 2026</time></span></li>
+                            <li class="cert-wide"><i class="fa-solid fa-award" aria-hidden="true"></i><span data-i18n="certs.typeCompletion">Certificate of Completion</span></li>
+                        </ul>
+                        <div class="cert-actions">
+                            <button type="button" class="project-btn" data-cert-view>
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i><span data-i18n="certs.view">View Certificate</span>
+                            </button>
+                            <a class="project-btn cert-download" href="certificates/programming-data/2026-11-19-introduction-to-data-analysis.pdf"
+                                download="Yasir-Yahya-Introduction-to-Data-Analysis-Certificate.pdf">
+                                <i class="fa-solid fa-download" aria-hidden="true"></i><span data-i18n="certs.download">Download Certificate</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Artificial Intelligence -->
+                <article class="cert-card" data-category="ai">
+                    <button type="button" class="cert-thumb" data-cert-view>
+                        <img src="certificates/thumbs/sdaia-ai-concepts-advanced-applications.webp" alt="" width="640" height="452"
+                            loading="lazy" decoding="async"
+                            data-full="certificates/previews/sdaia-ai-concepts-advanced-applications.webp">
+                        <span class="gallery-zoom-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                    </button>
+                    <div class="cert-body">
+                        <span class="project-type" data-i18n="certs.catAi">Artificial Intelligence</span>
+                        <h3 class="cert-name" data-i18n="certs.nSdaia">Artificial Intelligence Concepts and Advanced Applications</h3>
+                        <div class="cert-issuer">
+                            <img src="certificates/logos/sdaia-samai.webp" alt="" width="640" height="172" loading="lazy">
+                            <span data-i18n="certs.issuerSdaia">Saudi Data &amp; AI Authority (SDAIA)</span>
+                        </div>
+                        <ul class="cert-meta">
+                            <li class="cert-wide"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span><span data-i18n="certs.issued">Issued</span> <time datetime="2026-08-08">8 Aug 2026</time></span></li>
+                            <li class="cert-wide"><i class="fa-solid fa-award" aria-hidden="true"></i><span data-i18n="certs.typeAchievement">Certificate of Achievement</span></li>
+                            <li class="cert-wide"><i class="fa-solid fa-flag" aria-hidden="true"></i><span data-i18n="certs.samai">Part of the SAMAI initiative (One Million Saudis in AI)</span></li>
+                        </ul>
+                        <div class="cert-actions">
+                            <button type="button" class="project-btn" data-cert-view>
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i><span data-i18n="certs.view">View Certificate</span>
+                            </button>
+                            <a class="project-btn cert-download" href="certificates/artificial-intelligence/2026-08-08-sdaia-ai-concepts-advanced-applications.pdf"
+                                download="Yasir-Yahya-SDAIA-AI-Concepts-Certificate.pdf">
+                                <i class="fa-solid fa-download" aria-hidden="true"></i><span data-i18n="certs.download">Download Certificate</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Cybersecurity -->
+                <article class="cert-card" data-category="security">
+                    <button type="button" class="cert-thumb" data-cert-view>
+                        <img src="certificates/thumbs/simplilearn-introduction-to-kali-linux.webp" alt="" width="640" height="452"
+                            loading="lazy" decoding="async"
+                            data-full="certificates/previews/simplilearn-introduction-to-kali-linux.webp">
+                        <span class="gallery-zoom-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                    </button>
+                    <div class="cert-body">
+                        <span class="project-type" data-i18n="certs.catSecurity">Cybersecurity</span>
+                        <h3 class="cert-name">Introduction to Kali Linux</h3>
+                        <div class="cert-issuer">
+                            <img src="certificates/logos/simplilearn.webp" alt="" width="459" height="133" loading="lazy">
+                            <span>Simplilearn</span>
+                        </div>
+                        <ul class="cert-meta">
+                            <li class="cert-wide"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span><span data-i18n="certs.issued">Issued</span> <time datetime="2026-05-28">28 May 2026</time></span></li>
+                            <li class="cert-wide"><i class="fa-solid fa-award" aria-hidden="true"></i><span data-i18n="certs.typeAchievement">Certificate of Achievement</span></li>
+                        </ul>
+                        <div class="cert-actions">
+                            <button type="button" class="project-btn" data-cert-view>
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i><span data-i18n="certs.view">View Certificate</span>
+                            </button>
+                            <a class="project-btn cert-download" href="certificates/cybersecurity/2026-05-28-simplilearn-introduction-to-kali-linux.pdf"
+                                download="Yasir-Yahya-Kali-Linux-Certificate.pdf">
+                                <i class="fa-solid fa-download" aria-hidden="true"></i><span data-i18n="certs.download">Download Certificate</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Linux & Command Line -->
+                <article class="cert-card" data-category="linux">
+                    <button type="button" class="cert-thumb" data-cert-view>
+                        <img src="certificates/thumbs/command-line-103.webp" alt="" width="640" height="452"
+                            loading="lazy" decoding="async"
+                            data-full="certificates/linux-command-line/2024-07-29-command-line-103.jpg">
+                        <span class="gallery-zoom-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                    </button>
+                    <div class="cert-body">
+                        <span class="project-type" data-i18n="certs.catLinux">Linux &amp; Command Line</span>
+                        <h3 class="cert-name">Command-line 103</h3>
+                        <div class="cert-issuer">
+                            <img src="certificates/logos/tuwaiq-academy-satr.webp" alt="" width="590" height="96" loading="lazy">
+                            <span data-i18n="certs.issuerSatr">Tuwaiq Academy – Satr</span>
+                        </div>
+                        <ul class="cert-meta">
+                            <li><i class="fa-solid fa-signal" aria-hidden="true"></i><span data-i18n="certs.intermediate">Intermediate</span></li>
+                            <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span data-i18n="certs.h4">4 hours</span></li>
+                            <li class="cert-wide"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span><span data-i18n="certs.issued">Issued</span> <time datetime="2024-07-29">29 Jul 2024</time></span></li>
+                            <li class="cert-wide"><i class="fa-solid fa-award" aria-hidden="true"></i><span data-i18n="certs.typeAttendance">Certificate of Attendance</span></li>
+                        </ul>
+                        <div class="cert-actions">
+                            <button type="button" class="project-btn" data-cert-view>
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i><span data-i18n="certs.view">View Certificate</span>
+                            </button>
+                            <a class="project-btn cert-download" href="certificates/linux-command-line/2024-07-29-command-line-103.jpg"
+                                download="Yasir-Yahya-Command-line-103-Certificate.jpg">
+                                <i class="fa-solid fa-download" aria-hidden="true"></i><span data-i18n="certs.download">Download Certificate</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="cert-card" data-category="linux">
+                    <button type="button" class="cert-thumb" data-cert-view>
+                        <img src="certificates/thumbs/bash-103.webp" alt="" width="640" height="452"
+                            loading="lazy" decoding="async"
+                            data-full="certificates/linux-command-line/2024-07-29-bash-103.jpg">
+                        <span class="gallery-zoom-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                    </button>
+                    <div class="cert-body">
+                        <span class="project-type" data-i18n="certs.catLinux">Linux &amp; Command Line</span>
+                        <h3 class="cert-name">Bash 103</h3>
+                        <div class="cert-issuer">
+                            <img src="certificates/logos/tuwaiq-academy-satr.webp" alt="" width="590" height="96" loading="lazy">
+                            <span data-i18n="certs.issuerSatr">Tuwaiq Academy – Satr</span>
+                        </div>
+                        <ul class="cert-meta">
+                            <li><i class="fa-solid fa-signal" aria-hidden="true"></i><span data-i18n="certs.beginner">Beginner</span></li>
+                            <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span data-i18n="certs.h3">3 hours</span></li>
+                            <li class="cert-wide"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span><span data-i18n="certs.issued">Issued</span> <time datetime="2024-07-29">29 Jul 2024</time></span></li>
+                            <li class="cert-wide"><i class="fa-solid fa-award" aria-hidden="true"></i><span data-i18n="certs.typeAttendance">Certificate of Attendance</span></li>
+                        </ul>
+                        <div class="cert-actions">
+                            <button type="button" class="project-btn" data-cert-view>
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i><span data-i18n="certs.view">View Certificate</span>
+                            </button>
+                            <a class="project-btn cert-download" href="certificates/linux-command-line/2024-07-29-bash-103.jpg"
+                                download="Yasir-Yahya-Bash-103-Certificate.jpg">
+                                <i class="fa-solid fa-download" aria-hidden="true"></i><span data-i18n="certs.download">Download Certificate</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="cert-card" data-category="linux">
+                    <button type="button" class="cert-thumb" data-cert-view>
+                        <img src="certificates/thumbs/bash-101.webp" alt="" width="640" height="452"
+                            loading="lazy" decoding="async"
+                            data-full="certificates/linux-command-line/2024-07-29-bash-101.jpg">
+                        <span class="gallery-zoom-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                    </button>
+                    <div class="cert-body">
+                        <span class="project-type" data-i18n="certs.catLinux">Linux &amp; Command Line</span>
+                        <h3 class="cert-name">Bash 101</h3>
+                        <div class="cert-issuer">
+                            <img src="certificates/logos/tuwaiq-academy-satr.webp" alt="" width="590" height="96" loading="lazy">
+                            <span data-i18n="certs.issuerSatr">Tuwaiq Academy – Satr</span>
+                        </div>
+                        <ul class="cert-meta">
+                            <li><i class="fa-solid fa-signal" aria-hidden="true"></i><span data-i18n="certs.beginner">Beginner</span></li>
+                            <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span data-i18n="certs.h3">3 hours</span></li>
+                            <li class="cert-wide"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span><span data-i18n="certs.issued">Issued</span> <time datetime="2024-07-29">29 Jul 2024</time></span></li>
+                            <li class="cert-wide"><i class="fa-solid fa-award" aria-hidden="true"></i><span data-i18n="certs.typeAttendance">Certificate of Attendance</span></li>
+                        </ul>
+                        <div class="cert-actions">
+                            <button type="button" class="project-btn" data-cert-view>
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i><span data-i18n="certs.view">View Certificate</span>
+                            </button>
+                            <a class="project-btn cert-download" href="certificates/linux-command-line/2024-07-29-bash-101.jpg"
+                                download="Yasir-Yahya-Bash-101-Certificate.jpg">
+                                <i class="fa-solid fa-download" aria-hidden="true"></i><span data-i18n="certs.download">Download Certificate</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="cert-card" data-category="linux">
+                    <button type="button" class="cert-thumb" data-cert-view>
+                        <img src="certificates/thumbs/linux-101.webp" alt="" width="640" height="452"
+                            loading="lazy" decoding="async"
+                            data-full="certificates/linux-command-line/2024-07-10-linux-101.jpg">
+                        <span class="gallery-zoom-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                    </button>
+                    <div class="cert-body">
+                        <span class="project-type" data-i18n="certs.catLinux">Linux &amp; Command Line</span>
+                        <h3 class="cert-name">Linux 101</h3>
+                        <div class="cert-issuer">
+                            <img src="certificates/logos/tuwaiq-academy-satr.webp" alt="" width="590" height="96" loading="lazy">
+                            <span data-i18n="certs.issuerSatr">Tuwaiq Academy – Satr</span>
+                        </div>
+                        <ul class="cert-meta">
+                            <li><i class="fa-solid fa-signal" aria-hidden="true"></i><span data-i18n="certs.beginner">Beginner</span></li>
+                            <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span data-i18n="certs.h2">2 hours</span></li>
+                            <li class="cert-wide"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span><span data-i18n="certs.issued">Issued</span> <time datetime="2024-07-10">10 Jul 2024</time></span></li>
+                            <li class="cert-wide"><i class="fa-solid fa-award" aria-hidden="true"></i><span data-i18n="certs.typeAttendance">Certificate of Attendance</span></li>
+                        </ul>
+                        <div class="cert-actions">
+                            <button type="button" class="project-btn" data-cert-view>
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i><span data-i18n="certs.view">View Certificate</span>
+                            </button>
+                            <a class="project-btn cert-download" href="certificates/linux-command-line/2024-07-10-linux-101.jpg"
+                                download="Yasir-Yahya-Linux-101-Certificate.jpg">
+                                <i class="fa-solid fa-download" aria-hidden="true"></i><span data-i18n="certs.download">Download Certificate</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
         <!-- Contact Section -->
         <section id="contact" class="contact">
 

@@ -132,7 +132,51 @@ var TRANSLATIONS = {
         "contact.errRate": "You have sent several messages in a short time. Please try again later.",
         "contact.errOffline": "You appear to be offline. Please check your connection and try again.",
         "contact.errSend": "Sorry, your message could not be sent. Please try again, or contact me by email.",
-        "contact.success": "Thank you! Your message has been sent successfully."
+        "contact.success": "Thank you! Your message has been sent successfully.",
+
+        "resume.label": "CURRICULUM VITAE",
+        "resume.heading": "My Resume",
+        "resume.intro": "View or download my CV as a PDF file.",
+        "resume.cardTitle": "Curriculum Vitae (CV)",
+        "resume.cardText": "An overview of my education and skills in one document. View it here or download the original PDF file.",
+        "resume.fileName": "File",
+        "resume.updated": "Last updated",
+        "resume.pending": "The CV file will be available here soon.",
+        "resume.view": "View CV",
+        "resume.download": "Download CV",
+        "resume.openTab": "Open in a new tab",
+        "resume.frameTitle": "Curriculum Vitae (PDF)",
+
+        "certs.label": "LEARNING & GROWTH",
+        "certs.heading": "Certifications & Courses",
+        "certs.intro": "Courses and training certificates I have completed in technology, programming and data analysis.",
+        "certs.filterLabel": "Filter certificates by category",
+        "certs.all": "All",
+        "certs.catData": "Programming & Data",
+        "certs.catAi": "Artificial Intelligence",
+        "certs.catSecurity": "Cybersecurity",
+        "certs.catLinux": "Linux & Command Line",
+        "certs.issuerSatr": "Tuwaiq Academy – Satr",
+        "certs.issuerSdaia": "Saudi Data & AI Authority (SDAIA)",
+        "certs.beginner": "Beginner",
+        "certs.intermediate": "Intermediate",
+        "certs.h1": "1 hour",
+        "certs.h2": "2 hours",
+        "certs.h3": "3 hours",
+        "certs.h4": "4 hours",
+        "certs.issued": "Issued",
+        "certs.typeCompletion": "Certificate of Completion",
+        "certs.typeAttendance": "Certificate of Attendance",
+        "certs.typeAchievement": "Certificate of Achievement",
+        "certs.samai": "Part of the SAMAI initiative (One Million Saudis in AI)",
+        "certs.nDataAnalysis": "Introduction to Data Analysis",
+        "certs.nNumpy": "Data Analysis and Processing: the NumPy Library",
+        "certs.nSdaia": "Artificial Intelligence Concepts and Advanced Applications",
+        "certs.view": "View Certificate",
+        "certs.download": "Download Certificate",
+        "certs.viewOf": "View certificate: {name}",
+        "certs.downloadOf": "Download certificate: {name}",
+        "certs.imageAlt": "{name} certificate"
     },
 
     ar: {
@@ -265,7 +309,51 @@ var TRANSLATIONS = {
         "contact.errRate": "أرسلت عدة رسائل خلال وقت قصير. يرجى المحاولة لاحقاً.",
         "contact.errOffline": "يبدو أنك غير متصل بالإنترنت. تحقّق من الاتصال وحاول مرة أخرى.",
         "contact.errSend": "عذراً، تعذّر إرسال رسالتك. حاول مرة أخرى أو تواصل معي عبر البريد الإلكتروني.",
-        "contact.success": "شكراً لك! تم إرسال رسالتك بنجاح."
+        "contact.success": "شكراً لك! تم إرسال رسالتك بنجاح.",
+
+        "resume.label": "سيرتي الذاتية",
+        "resume.heading": "السيرة الذاتية",
+        "resume.intro": "اطّلع على سيرتي الذاتية أو حمّلها بصيغة PDF.",
+        "resume.cardTitle": "السيرة الذاتية (CV)",
+        "resume.cardText": "نظرة عامة على مؤهلاتي الدراسية ومهاراتي في ملف واحد. يمكنك عرضه هنا أو تحميل ملف PDF الأصلي.",
+        "resume.fileName": "الملف",
+        "resume.updated": "آخر تحديث",
+        "resume.pending": "سيتوفر ملف السيرة الذاتية هنا قريباً.",
+        "resume.view": "عرض السيرة الذاتية",
+        "resume.download": "تحميل السيرة الذاتية",
+        "resume.openTab": "فتح في تبويب جديد",
+        "resume.frameTitle": "السيرة الذاتية (PDF)",
+
+        "certs.label": "التعلّم والتطوير",
+        "certs.heading": "الشهادات والدورات",
+        "certs.intro": "الدورات والشهادات التدريبية التي أكملتها في مجالات التقنية والبرمجة وتحليل البيانات.",
+        "certs.filterLabel": "تصفية الشهادات حسب المجال",
+        "certs.all": "الكل",
+        "certs.catData": "البرمجة والبيانات",
+        "certs.catAi": "الذكاء الاصطناعي",
+        "certs.catSecurity": "الأمن السيبراني",
+        "certs.catLinux": "لينكس وسطر الأوامر",
+        "certs.issuerSatr": "أكاديمية طويق – منصة سطر",
+        "certs.issuerSdaia": "الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)",
+        "certs.beginner": "مبتدئ",
+        "certs.intermediate": "متوسط",
+        "certs.h1": "ساعة واحدة",
+        "certs.h2": "ساعتان",
+        "certs.h3": "3 ساعات",
+        "certs.h4": "4 ساعات",
+        "certs.issued": "تاريخ الإصدار:",
+        "certs.typeCompletion": "شهادة إتمام دورة",
+        "certs.typeAttendance": "شهادة حضور",
+        "certs.typeAchievement": "شهادة اجتياز",
+        "certs.samai": "ضمن مبادرة مليون سعودي للذكاء الاصطناعي (سماي)",
+        "certs.nDataAnalysis": "مقدمة في تحليل البيانات",
+        "certs.nNumpy": "تحليل ومعالجة البيانات: مكتبة NumPy",
+        "certs.nSdaia": "مفاهيم الذكاء الاصطناعي وتطبيقاته المتقدمة",
+        "certs.view": "عرض الشهادة",
+        "certs.download": "تحميل الشهادة",
+        "certs.viewOf": "عرض شهادة: {name}",
+        "certs.downloadOf": "تحميل شهادة: {name}",
+        "certs.imageAlt": "شهادة {name}"
     }
 };
 
@@ -390,6 +478,9 @@ document.addEventListener("DOMContentLoaded", function () {
             if (value !== undefined) el.setAttribute("aria-label", value);
         });
 
+        // Dates, iframe titles and per-certificate labels (Resume / Certifications sections)
+        updateLocalizedDetails();
+
         langButtons.forEach(function (btn) {
             btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang") === currentLang));
         });
@@ -495,7 +586,7 @@ document.addEventListener("DOMContentLoaded", function () {
         img.alt = item.alt;
         viewer.querySelector(".viewer-text").textContent = item.caption;
         viewer.querySelector(".viewer-count").textContent = item.position;
-        viewer.querySelector(".viewer-open").href = item.src;
+        viewer.querySelector(".viewer-open").href = item.href || item.src; // certificates link to the original file
     }
 
     function setupGallery(gallery) {
@@ -585,6 +676,158 @@ document.addEventListener("DOMContentLoaded", function () {
             e.preventDefault();
             activeGallery.show(activeGallery.index + step);
         });
+    }
+
+    /* ---------- Certifications: category filter + full-size viewer ---------- */
+    var certCards = Array.prototype.slice.call(document.querySelectorAll(".cert-card"));
+    var certFilters = Array.prototype.slice.call(document.querySelectorAll(".certs-filter"));
+
+    function visibleCerts() {
+        return certCards.filter(function (card) { return !card.hidden; });
+    }
+
+    function certName(card) {
+        return card.querySelector(".cert-name").textContent.trim();
+    }
+
+    // Same interface as a project gallery, so the existing viewer (arrows, keys, close) just works
+    var certGallery = {
+        index: 0,
+        show: function (i) {
+            var list = visibleCerts();
+            if (!list.length) return;
+            certGallery.index = (i + list.length) % list.length;
+            if (viewer && viewer.open && activeGallery === certGallery) renderViewer();
+        },
+        current: function () {
+            var list = visibleCerts();
+            var card = list[certGallery.index];
+            var name = certName(card);
+            return {
+                src: card.querySelector(".cert-thumb img").getAttribute("data-full"),
+                alt: t("certs.imageAlt").replace("{name}", name),
+                caption: name,
+                position: (certGallery.index + 1) + " / " + list.length,
+                href: card.querySelector(".cert-download").getAttribute("href")   // original file
+            };
+        }
+    };
+
+    certCards.forEach(function (card) {
+        card.querySelectorAll("[data-cert-view]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                if (!viewer) return;
+                activeGallery = certGallery;
+                certGallery.index = Math.max(0, visibleCerts().indexOf(card));
+                renderViewer();
+                openDialog(viewer);
+            });
+        });
+    });
+
+    certFilters.forEach(function (btn) {
+        var filter = btn.getAttribute("data-filter");
+        // Counts always match the cards that are really there
+        var count = btn.querySelector(".certs-count");
+        if (count) {
+            count.textContent = certCards.filter(function (card) {
+                return filter === "all" || card.getAttribute("data-category") === filter;
+            }).length;
+        }
+        btn.addEventListener("click", function () {
+            certFilters.forEach(function (other) {
+                var on = other === btn;
+                other.classList.toggle("is-active", on);
+                other.setAttribute("aria-pressed", String(on));
+            });
+            certCards.forEach(function (card) {
+                card.hidden = filter !== "all" && card.getAttribute("data-category") !== filter;
+            });
+        });
+    });
+
+    /* ---------- Resume (CV) ---------- */
+    var resumeCard = document.getElementById("resume-card");
+    var cvViewer = document.getElementById("cv-viewer");
+    if (resumeCard) setupResume(resumeCard);
+
+    function setupResume(card) {
+        var src = (card.getAttribute("data-cv-src") || "").trim();
+        var updated = (card.getAttribute("data-cv-updated") || "").trim();
+
+        // No CV file yet: both buttons stay disabled and the "available soon" note stays visible
+        if (!src) return;
+
+        var fileName = decodeURIComponent(src.split("/").pop());
+        var meta = card.querySelector(".resume-meta");
+        var download = card.querySelector(".resume-download");
+        var viewBtn = card.querySelector(".resume-view");
+
+        card.querySelector(".resume-pending").hidden = true;
+        meta.hidden = false;
+        meta.querySelector(".resume-file").textContent = fileName;
+        if (updated) {
+            meta.querySelector(".resume-updated").setAttribute("datetime", updated);
+        } else {
+            meta.querySelector(".resume-updated-row").hidden = true;
+        }
+
+        download.href = src;
+        download.setAttribute("download", fileName);
+        download.removeAttribute("aria-disabled");
+        viewBtn.disabled = false;
+
+        if (cvViewer) {
+            cvViewer.querySelector(".pdf-open").href = src;
+            cvViewer.querySelector(".pdf-download").href = src;
+            cvViewer.querySelector(".pdf-download").setAttribute("download", fileName);
+        }
+
+        viewBtn.addEventListener("click", function () {
+            // Phones and browsers without a built-in PDF viewer get the PDF in their own viewer
+            var smallScreen = window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
+            if (!cvViewer || smallScreen || navigator.pdfViewerEnabled === false) {
+                window.open(src, "_blank", "noopener");
+                return;
+            }
+            var frame = cvViewer.querySelector(".pdf-frame");
+            if (frame.getAttribute("src") !== src) frame.setAttribute("src", src); // loaded only on first open
+            openDialog(cvViewer);
+        });
+    }
+
+    /* ---------- Language-dependent details (called from applyLanguage) ---------- */
+    function formatDate(iso) {
+        var p = iso.split("-");
+        var date = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])));
+        try {
+            // Gregorian calendar and Western digits in both languages, as on the certificates
+            return new Intl.DateTimeFormat(currentLang === "ar" ? "ar-u-ca-gregory-nu-latn" : "en-GB",
+                { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(date);
+        } catch (e) {
+            return iso;
+        }
+    }
+
+    function updateLocalizedDetails() {
+        document.querySelectorAll("#resume time[datetime], #certifications time[datetime]").forEach(function (el) {
+            el.textContent = formatDate(el.getAttribute("datetime"));
+        });
+
+        document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+            el.setAttribute("title", t(el.getAttribute("data-i18n-title")));
+        });
+
+        // Each certificate's buttons say which certificate they are for (screen readers)
+        certCards.forEach(function (card) {
+            var name = certName(card);
+            card.querySelectorAll("[data-cert-view]").forEach(function (btn) {
+                btn.setAttribute("aria-label", t("certs.viewOf").replace("{name}", name));
+            });
+            card.querySelector(".cert-download").setAttribute("aria-label", t("certs.downloadOf").replace("{name}", name));
+        });
+
+        if (viewer && viewer.open && activeGallery === certGallery) renderViewer();
     }
 
     /* ---------- Active section indicator ---------- */

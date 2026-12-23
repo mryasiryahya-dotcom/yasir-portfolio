@@ -42,6 +42,13 @@
     --logo-bg: #e8eef5;         /* exact background colour of the LAB SMART AI logo image */
     --dashboard-bg: #e9eaf4;    /* exact page colour of the Power BI dashboard screenshots */
 
+    --resume-bg: #262626;       /* darker band, like the services band */
+    --resume-card: #303030;
+    --certs-bg: #2b2e31;        /* cool slate band, same family as the skills band */
+    --certs-card: #232528;
+    --certs-card-border: rgba(255, 255, 255, 0.08);
+    --cert-paper: #eef1f4;      /* light frame around the (white) certificate thumbnails */
+
     --band-line: rgba(255, 255, 255, 0.05); /* hairline between sections */
     --text: #ffffff;
     --text-soft: #dddddd;
@@ -428,6 +435,8 @@ section p {
 .skills-title,
 .services-title,
 .projects-title,
+.resume-title,
+.certs-title,
 .contact-title {
     text-align: center;
     margin-bottom: 50px;
@@ -437,6 +446,8 @@ section p {
 .skills-title span,
 .services-title span,
 .projects-title span,
+.resume-title span,
+.certs-title span,
 .contact-title span {
     color: var(--accent);
     font-size: 12px;
@@ -447,6 +458,8 @@ section p {
 .skills-title h2,
 .services-title h2,
 .projects-title h2,
+.resume-title h2,
+.certs-title h2,
 .contact-title h2 {
     color: var(--accent);
     font-size: 38px;
@@ -456,6 +469,8 @@ section p {
 .skills-title p,
 .services-title p,
 .projects-title p,
+.resume-title p,
+.certs-title p,
 .contact-title p {
     color: var(--text-soft);
 }
@@ -1165,7 +1180,9 @@ html:has(.image-viewer[open]) {
 }
 
 .gallery-zoom:hover .gallery-zoom-hint,
-.gallery-zoom:focus-visible .gallery-zoom-hint {
+.gallery-zoom:focus-visible .gallery-zoom-hint,
+.cert-thumb:hover .gallery-zoom-hint,
+.cert-thumb:focus-visible .gallery-zoom-hint {
     opacity: 1;
     transform: scale(1.08);
 }
@@ -1377,6 +1394,375 @@ html:has(.image-viewer[open]) {
 }
 
 /* =========================================
+   Resume Section
+   ========================================= */
+.resume {
+    width: 100%;
+    padding: 80px 7%;
+    background-color: var(--resume-bg);
+}
+
+.resume-card {
+    max-width: 820px;
+    margin: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 32px;
+    background-color: var(--resume-card);
+    border: 1px solid rgba(var(--accent-rgb), 0.18);
+    border-radius: 14px;
+    text-align: start;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.resume-card:hover {
+    border-color: rgba(var(--accent-rgb), 0.5);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+}
+
+.resume-card [hidden] {
+    display: none;
+}
+
+.resume-icon {
+    flex-shrink: 0;
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    color: var(--accent);
+    font-size: 30px;
+}
+
+.resume-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.resume-info h3 {
+    margin: 4px 0 10px;
+    color: var(--accent);
+    font-size: 22px;
+}
+
+.resume-info p {
+    margin: 0 0 18px;
+    color: var(--text-soft);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.resume-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    margin: 0 0 18px;
+    font-size: 14px;
+}
+
+.resume-meta div {
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+}
+
+.resume-meta dt {
+    color: #bbb;
+}
+
+.resume-meta dd {
+    margin: 0;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.resume-info .resume-pending {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #bbb;
+    font-size: 14px;
+}
+
+.resume-pending i {
+    color: var(--accent);
+}
+
+.resume-actions,
+.cert-actions,
+.pdf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* project-btn is also used on links here */
+a.project-btn {
+    text-decoration: none;
+}
+
+/* Disabled until the file exists (the CV) */
+.project-btn:disabled,
+.project-btn[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.project-btn:disabled:hover,
+.project-btn[aria-disabled="true"]:hover {
+    background-color: transparent;
+    color: var(--accent);
+}
+
+/* These icons (eye, download, new tab) don't point anywhere: no arrow slide or RTL flip */
+.resume-actions .project-btn i,
+.resume-actions .project-btn:hover i,
+.cert-actions .project-btn i,
+.cert-actions .project-btn:hover i,
+.pdf-actions .project-btn i,
+.pdf-actions .project-btn:hover i,
+[dir="rtl"] .resume-actions .project-btn i,
+[dir="rtl"] .resume-actions .project-btn:hover i,
+[dir="rtl"] .cert-actions .project-btn i,
+[dir="rtl"] .cert-actions .project-btn:hover i,
+[dir="rtl"] .pdf-actions .project-btn i,
+[dir="rtl"] .pdf-actions .project-btn:hover i {
+    transform: none;
+}
+
+/* PDF window (CV) */
+.pdf-dialog {
+    width: min(1000px, calc(100% - 32px));
+    height: min(92vh, 1100px);
+    max-height: 92vh;
+}
+
+.pdf-dialog .dialog-inner {
+    flex: 1;
+}
+
+.pdf-body {
+    flex: 1;
+    min-height: 0;
+    background-color: #525659; /* neutral grey behind the PDF pages */
+}
+
+.pdf-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.pdf-actions {
+    justify-content: flex-end;
+    padding: 14px 25px;
+    border-top: 1px solid rgba(var(--accent-rgb), 0.15);
+}
+
+/* =========================================
+   Certifications & Courses Section
+   ========================================= */
+.certs {
+    width: 100%;
+    padding: 80px 7%;
+    background-color: var(--certs-bg);
+}
+
+.certs-filters {
+    max-width: 1100px;
+    margin: -20px auto 35px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.certs-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 30px;
+    color: var(--text-soft);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.certs-filter:hover {
+    border-color: rgba(var(--accent-rgb), 0.5);
+    color: var(--accent);
+}
+
+.certs-filter.is-active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--header);
+}
+
+.certs-count {
+    min-width: 22px;
+    padding: 1px 7px;
+    background-color: rgba(0, 0, 0, 0.25);
+    border-radius: 20px;
+    font-size: 12px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.certs-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+.cert-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--certs-card);
+    border: 1px solid var(--certs-card-border);
+    border-radius: 14px;
+    overflow: hidden;
+    text-align: start;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cert-card[hidden] {
+    display: none;
+}
+
+.cert-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(var(--accent-rgb), 0.6);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Thumbnail of the real certificate: shown whole (contain), opens the full-size viewer */
+.cert-thumb {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: var(--cert-paper);
+    border: 0;
+    border-bottom: 1px solid rgba(var(--accent-rgb), 0.12);
+    cursor: zoom-in;
+}
+
+.cert-thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 640 / 452;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    transition: transform 0.4s ease;
+}
+
+.cert-card:hover .cert-thumb img {
+    transform: scale(1.03);
+}
+
+.cert-thumb:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -4px;
+}
+
+.cert-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 22px 22px;
+}
+
+.cert-name {
+    margin: 0;
+    color: var(--accent);
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+/* Issuer: original logo (on its own light background) + name */
+.cert-issuer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    color: var(--text-soft);
+    font-size: 14px;
+}
+
+.cert-issuer img {
+    flex-shrink: 0;
+    width: auto;
+    height: 26px;
+    max-width: 150px;
+    padding: 4px 8px;
+    background-color: #fff;
+    border-radius: 6px;
+    object-fit: contain;
+    box-sizing: content-box;
+}
+
+.cert-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-soft);
+    font-size: 14px;
+}
+
+.cert-meta li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    line-height: 1.5;
+}
+
+.cert-meta .cert-wide {
+    grid-column: 1 / -1;
+}
+
+.cert-meta i {
+    flex-shrink: 0;
+    width: 14px;
+    color: var(--accent);
+    font-size: 13px;
+    text-align: center;
+}
+
+.cert-actions {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cert-actions .project-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 9px 14px;
+    font-size: 14px;
+}
+
+/* =========================================
    Contact Section
    ========================================= */
 .contact {
@@ -1390,6 +1776,8 @@ html:has(.image-viewer[open]) {
 .skills,
 .services,
 .projects,
+.resume,
+.certs,
 .contact {
     box-shadow: inset 0 1px 0 var(--band-line);
     background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0) 160px);
@@ -1631,6 +2019,8 @@ html[lang="ar"] .about-title span,
 html[lang="ar"] .skills-title span,
 html[lang="ar"] .services-title span,
 html[lang="ar"] .projects-title span,
+html[lang="ar"] .resume-title span,
+html[lang="ar"] .certs-title span,
 html[lang="ar"] .contact-title span,
 html[lang="ar"] .project-type,
 html[lang="ar"] .dialog-type,
@@ -1645,6 +2035,8 @@ html[lang="ar"] .about-title span,
 html[lang="ar"] .skills-title span,
 html[lang="ar"] .services-title span,
 html[lang="ar"] .projects-title span,
+html[lang="ar"] .resume-title span,
+html[lang="ar"] .certs-title span,
 html[lang="ar"] .contact-title span,
 html[lang="ar"] .project-type { font-size: 14px; }
 
@@ -1720,6 +2112,11 @@ html[lang="ar"] .dialog-body p {
     nav ul li a:hover,
     nav ul li a.active {
         background-color: rgba(var(--accent-rgb), 0.08);
+    }
+
+    /* Certifications: two cards per row */
+    .certs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -1805,6 +2202,31 @@ html[lang="ar"] .dialog-body p {
     }
 }
 
+/* Large phones: one certificate per row; the CV card stacks */
+@media (max-width: 640px) {
+    .certs-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+    }
+
+    .resume-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .resume-meta,
+    .resume-info .resume-pending,
+    .resume-actions {
+        justify-content: center;
+    }
+
+    .resume-actions .project-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+}
+
 /* Small phones */
 @media (max-width: 480px) {
     nav {
@@ -1859,6 +2281,8 @@ html[lang="ar"] .dialog-body p {
     .skills-title h2,
     .services-title h2,
     .projects-title h2,
+    .resume-title h2,
+    .certs-title h2,
     .contact-title h2 {
         font-size: 32px;
     }
@@ -1926,7 +2350,8 @@ html[lang="ar"] .dialog-body p {
 
     .contact-info,
     .contact-social,
-    .contact-form {
+    .contact-form,
+    .resume-card {
         padding: 25px 20px;
     }
 
